@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- cabecalho -->
+    <header class="header">
+        <div class="header__logo">🎬 CineMax</div>
+        <nav class="header__nav">
+            <a href="#filmes">Filmes</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+    </header>
+    <!-- hero -->
+    <section class="hero">
+        <div class="hero__content">
+            <h1>Bem-vindo ao CineMax 🎬</h1>
+            <p>Assista aos melhores lançamentos e clássicos em um só lugar.</p>
+            <a href="#filmes" class="hero__btn">Ver Filmes</a>
+        </div>
+    </section>
+
+
+    <!-- seção filmes -->
+    <section id="filmes" class="filmes">
+        <h2 class="filmes__title">Escolha seu Filme</h2>
+        <div class="filmes__grid">
+            <div class="filme-card">
+                <img src="https://i.pinimg.com/1200x/50/be/da/50beda9281aea5004e5ebfd1b9f85a95.jpg" alt="Filme 1">
+                <h3>Avatar 1</h3>
+                <h4> No exuberante mundo alienígena de Pandora vivem os Na'vi, seres que parecem ser primitivos, mas são
+                    altamente evoluídos. </h4>
+                <button class="filme-card__btn">Assistir</button>
+            </div>
+            <div class="filme-card">
+                <img src="https://i.pinimg.com/1200x/04/74/2c/04742cf98d00b8389b4f09c03906bcf7.jpg" alt="Filme 2">
+                <h3>Avatar 2: O Caminho da Água</h3>
+                <h4>Após formar uma família, Jake Sully e Ney'tiri fazem de tudo para ficarem juntos. No entanto, eles
+                    devem sair de casa e explorar as regiões de Pandora quando uma antiga ameaça ressurge</h4>
+                <button class="filme-card__btn">Assistir</button>
+            </div>
+            <div class="filme-card">
+                <img src="https://i.pinimg.com/736x/7e/c9/18/7ec918c5f61167cb435baa3e05874d16.jpg" alt="Filme 3">
+                <h3>Avatar: Fogo e Cinzas</h3>
+                <h4> Previsão para ser lançado em 19 de dezembro de 2025 </h4>
+                <button class="filme-card__btn">Assistir</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- sessão de info -->
+    <section id="info" class="info">
+        <h2 class="info__title">Explore o Universo de Avatar</h2>
+
+        <!-- cards  -->
+        <div class="info__cards">
+            <div class="info-card active" data-tab="momentos">
+                <img src="https://img.icons8.com/color/96/clapperboard.png" alt="Momentos">
+                <h3>Melhores Momentos</h3>
+            </div>
+
+            <div class="info-card" data-tab="atores">
+                <img src="https://img.icons8.com/color/96/theatre-mask.png" alt="Atores">
+                <h3>Atores</h3>
+            </div>
+
+            <div class="info-card" data-tab="recordes">
+                <img src="https://img.icons8.com/color/96/trophy.png" alt="Recordes">
+                <h3>Recordes de Bilheteria</h3>
+            </div>
+        </div>
+
+        <!-- conteudos -->
+        <div class="info__content">
+            <div class="tab-content active" id="momentos">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/5PSNL1qE6VY" title="Trailer Avatar"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+
+
+            </div>
+
+            <div class="tab-content" id="atores">
+                <p>Sam Worthington: como Jake Sully</p>
+                <br>
+                <p>Zoe Saldaña: como Neytiri</p>
+                <br>
+                <p> Sigourney Weaver: como Dra. Grace Augustine no primeiro filme e Kiri te Suli </p>
+                <br>
+                <p>Stephen Lang: como Coronel Miles Quaritch</p>
+                    
+            </div>
+
+            <div class="tab-content" id="recordes">
+                <p>O filme original Avatar (2009), de James Cameron, detém o recorde de maior bilheteria da história do cinema, com uma arrecadação total de aproximadamente US$ 2,92 bilhões. Este valor inclui os relançamentos do filme, que o ajudaram a manter e retomar a liderança do posto de maior bilheteria. </p>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- seção faq -->
+    <section id="faq" class="faq">
+        <h2 class="faq__title">Perguntas Frequentes</h2>
+        <div class="faq__item">
+            <h3 class="faq__question">Como funciona o acesso?</h3>
+            <p class="faq__answer hidden">Após escolher o filme, você terá acesso instantâneo ao player.</p>
+        </div>
+        <div class="faq__item">
+            <h3 class="faq__question">Preciso criar conta?</h3>
+            <p class="faq__answer hidden">Não, basta escolher um filme e clicar em "Assistir".</p>
+        </div>
+    </section>
+
+    <!-- script faq -->
+    <script>
+        document.querySelectorAll(".faq__question").forEach((question) => {
+            question.addEventListener("click", () => {
+                const answer = question.nextElementSibling;
+                answer.classList.toggle("hidden");
+            });
+        });
+
+        const cards = document.querySelectorAll(".info-card");
+        const contents = document.querySelectorAll(".tab-content");
+
+        cards.forEach(card => {
+            card.addEventListener("click", () => {
+                // remove "active" de todos
+                cards.forEach(c => c.classList.remove("active"));
+                contents.forEach(content => content.classList.remove("active"));
+
+                // adiciona "active" ao card e conteúdo selecionado
+                card.classList.add("active");
+                document.getElementById(card.dataset.tab).classList.add("active");
+            });
+        });
+    </script>
+</body>
+
+</html>
